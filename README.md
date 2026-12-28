@@ -2,7 +2,7 @@
 
 **Autor:** Maike Simoncini da Silva (`@Dev_Excelente`)  
 **GitHub:** [github.com/Maike-Simoncini](https://github.com/Maike-Simoncini)  
-**Contexto:** Central de Monitoramento Eletrônico de Alarmes (Semelc Sistemas Eletrônicos Ltda.)  
+**Contexto:** Central de Monitoramento Eletrônico de Alarmes.  
 **Feature:** Anulação temporária de zona em painel de alarme (`zone bypass`)
 
 ---
@@ -13,7 +13,7 @@
 Gere casos de teste para a funcionalidade descrita abaixo.
 
 Funcionalidade: Anulação temporária de zona em painel de alarme
-Produto: Central de monitoramento eletrônico de alarmes e rastreamento (Semelc)
+Produto: Central de monitoramento eletrônico de alarmes e rastreamento
 Quem executa essa ação: Operador Central de Monitoramento autenticado, durante turno (inclusive 12x36 noturno), após validação de protocolo com cliente ou técnico de campo
 
 O caminho principal, passo a passo:
@@ -57,7 +57,7 @@ O que evitar:
 Gere casos de teste para a funcionalidade descrita abaixo.
 
 Funcionalidade: Anulação temporária de zona em painel de alarme
-Produto: Central de monitoramento eletrônico de alarmes e rastreamento (Semelc)
+Produto: Central de monitoramento eletrônico de alarmes e rastreamento
 Quem executa essa ação: Operador Central de Monitoramento autenticado, durante turno (inclusive 12x36 noturno), após validação de protocolo com cliente ou técnico de campo
 
 O caminho principal, passo a passo:
