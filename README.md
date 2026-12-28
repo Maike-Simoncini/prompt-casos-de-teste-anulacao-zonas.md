@@ -1,100 +1,64 @@
-# 🎯 Desafio Criativo DIO: Prompt para Geração de Casos de Teste de uma Feature
+# 🧪 Prompt Estruturado: Geração de Casos de Teste (Anulação de Zonas)
 
-**Autor:** Maike Simoncini da Silva (`@Dev_Excelente`)  
-**GitHub:** [github.com/Maike-Simoncini](https://github.com/Maike-Simoncini)  
-**Contexto:** Central de Monitoramento Eletrônico de Alarmes.  
-**Feature:** Anulação temporária de zona em painel de alarme (`zone bypass`)
+![Status](https://img.shields.io/badge/Status-Concluído-brightgreen?style=for-the-badge)
+![DIO](https://img.shields.io/badge/DIO-Desafio%20Criativo-blue?style=for-the-badge)
+![Foco](https://img.shields.io/badge/Foco-Engenharia%20de%20Prompt%20%7C%20QA-0ea5e9?style=for-the-badge)
+![Markdown](https://img.shields.io/badge/Formato-Markdown-1e293b?style=for-the-badge&logo=markdown)
+
+Repositório criado para o **Desafio Criativo da DIO**, com um prompt reutilizável capaz de transformar a descrição de uma funcionalidade em uma matriz completa e auditável de **casos de teste**.
+
+O exemplo prático foi construído sobre um cenário real de operação: **anulação temporária de zona em painel de alarme (`zone bypass`)** em centrais de monitoramento eletrônico.
 
 ---
 
-## 🧩 Passo 1 — Descrição da Feature e Saída Esperada
+## 🎯 Objetivo do Projeto
+
+Evitar casos de teste genéricos ou invenções da IA (campos, botões e mensagens inexistentes), estruturando o prompt em três pilares:
+
+1. **Contexto e Caminho Principal:** quem usa, em que situação e o fluxo passo a passo.
+2. **Regras de Negócio e Restrições:** validações obrigatórias, limites numéricos, permissões e o que a IA *não* deve inventar.
+3. **Cobertura Obrigatória e Formato:** caminho feliz, caminho alternativo, erro/validação, valores de borda e levantamento prévio de ambiguidades.
+
+---
+
+## 📂 Estrutura do Repositório
 
 ```text
-Gere casos de teste para a funcionalidade descrita abaixo.
-
-Funcionalidade: Anulação temporária de zona em painel de alarme
-Produto: Central de monitoramento eletrônico de alarmes e rastreamento
-Quem executa essa ação: Operador Central de Monitoramento autenticado, durante turno (inclusive 12x36 noturno), após validação de protocolo com cliente ou técnico de campo
-
-O caminho principal, passo a passo:
-1. O operador localiza a conta do cliente e abre o painel de zonas ativas.
-2. O sistema exibe o status atual das zonas, alertas pendentes e tempo de anulação disponível.
-3. O operador seleciona a zona alvo, informa o motivo e confirma a anulação.
-4. O sistema registra o evento no log auditável, atualiza o status da zona para anulada e exibe confirmação na tela.
-
-Quero receber 10 casos de teste, cada um com: identificador, título, pré-condição, passos, resultado esperado.
+prompt-casos-de-teste-anulacao-zonas/
+├── README.md
+└── prompt-casos-de-teste-anulacao-zonas.md
 ```
+
+* **[`prompt-casos-de-teste-anulacao-zonas.md`](./prompt-casos-de-teste-anulacao-zonas.md):** documento completo contendo o Passo 1, Passo 2, Passo 3 (prompt final consolidado) e checklist de refinamento.
 
 ---
 
-## 🧱 Passo 2 — Regras de Negócio, Tipos de Caso, Formato e Restrições
+## 🚀 Como Usar e Adaptar para Outras Features
 
-```text
-Regras de negócio que valem para essa funcionalidade:
-- A anulação só é permitida para contas com permissão ativa de operação e motivo obrigatório preenchido (mínimo de 10 caracteres).
-- Cada anulação temporária tem duração máxima de 12 horas por ciclo, salvo autorização expressa de supervisão.
-- Zonas críticas de pânico/incêndio não podem ser anuladas por operador padrão.
-
-Cubra obrigatoriamente estes tipos de caso:
-- Caminho feliz: a execução completa, sem erro.
-- Caminho alternativo: operador aplica anulação em lote para zonas de um mesmo setor autorizado ou estende o prazo dentro do limite.
-- Erro e validação: uma tentativa que viola cada regra listada acima.
-- Borda: duração exatamente em 12 horas, duração em 12 horas e 1 minuto, motivo com 10 caracteres e motivo com 9 caracteres.
-
-Formato da resposta: tabela em Markdown com as colunas ID, Título, Tipo, Pré-condição, Passos, Resultado esperado.
-
-O que evitar:
-- Não invente campo, botão, tela ou mensagem que não aparece na descrição acima.
-- Não repita o mesmo caso com outro título.
-- Não escreva resultado esperado vago como "o sistema funciona corretamente". Diga o que aparece na tela.
-```
+1. Abra o arquivo [`prompt-casos-de-teste-anulacao-zonas.md`](./prompt-casos-de-teste-anulacao-zonas.md).
+2. Copie o bloco do **Passo 3 — Prompt Final Consolidado**.
+3. Substitua apenas a **Funcionalidade**, o **Caminho principal** e as **Regras de negócio** pelos dados da feature que você deseja testar.
+4. Cole na IA de sua preferência para receber:
+   * Lista de **pontos ambíguos** que precisam ser alinhados com produto/operação.
+   * **Tabela Markdown** com `ID`, `Título`, `Tipo`, `Pré-condição`, `Passos` e `Resultado esperado`.
 
 ---
 
-## 🚀 Passo 3 — Prompt Final Consolidado
+## ✅ Checklist de Qualidade do Prompt
 
-```text
-Gere casos de teste para a funcionalidade descrita abaixo.
-
-Funcionalidade: Anulação temporária de zona em painel de alarme
-Produto: Central de monitoramento eletrônico de alarmes e rastreamento
-Quem executa essa ação: Operador Central de Monitoramento autenticado, durante turno (inclusive 12x36 noturno), após validação de protocolo com cliente ou técnico de campo
-
-O caminho principal, passo a passo:
-1. O operador localiza a conta do cliente e abre o painel de zonas ativas.
-2. O sistema exibe o status atual das zonas, alertas pendentes e tempo de anulação disponível.
-3. O operador seleciona a zona alvo, informa o motivo e confirma a anulação.
-4. O sistema registra o evento no log auditável, atualiza o status da zona para anulada e exibe confirmação na tela.
-
-Regras de negócio que valem para essa funcionalidade:
-- A anulação só é permitida para contas com permissão ativa de operação e motivo obrigatório preenchido (mínimo de 10 caracteres).
-- Cada anulação temporária tem duração máxima de 12 horas por ciclo, salvo autorização expressa de supervisão.
-- Zonas críticas de pânico/incêndio não podem ser anuladas por operador padrão.
-
-Cubra obrigatoriamente estes tipos de caso:
-- Caminho feliz: a execução completa, sem erro.
-- Caminho alternativo: operador aplica anulação em lote para zonas de um mesmo setor autorizado ou estende o prazo dentro do limite.
-- Erro e validação: uma tentativa que viola cada regra listada acima.
-- Borda: duração exatamente em 12 horas, duração em 12 horas e 1 minuto, motivo com 10 caracteres e motivo com 9 caracteres.
-
-Quero receber 10 casos, em tabela Markdown com as colunas ID, Título, Tipo, Pré-condição, Passos, Resultado esperado.
-
-O que evitar:
-- Não invente campo, botão, tela ou mensagem que não aparece na descrição acima.
-- Não repita o mesmo caso com outro título.
-- Não escreva resultado esperado vago. Diga o que aparece na tela.
-
-Antes da tabela, liste em tópicos qualquer ponto da descrição que esteja ambíguo para você.
-```
+- [x] Cada regra de negócio gera pelo menos um caso de erro/validação.
+- [x] Casos de borda utilizam limites concretos (`12h` vs. `12h01min` e `10 caracteres` vs. `9 caracteres`).
+- [x] Exige apontamento de ambiguidades antes da tabela.
+- [x] Proíbe a invenção de campos, botões, telas ou mensagens não descritas.
 
 ---
 
-## ✅ Checklist de Refinamento Aplicado
+## 👤 Autor
 
-- [x] Cada regra de negócio gera ao menos um caso de erro/validação.
-- [x] Os casos de borda utilizam valores concretos (`12h` vs. `12h01min` e `10 caracteres` vs. `9 caracteres`).
-- [x] O prompt exige identificação prévia de pontos ambíguos antes da tabela.
-- [x] O prompt restringe invenção de campos, botões, telas ou mensagens não descritas.
+**Maike Simoncini da Silva** — Desenvolvedor & `@Dev_Excelente`
+
+* GitHub: [github.com/Maike-Simoncini](https://github.com/Maike-Simoncini)
+* LinkedIn: [linkedin.com/in/maike-simoncini-da-silva-9769b2287](https://www.linkedin.com/in/maike-simoncini-da-silva-9769b2287/)
 
 ---
 
